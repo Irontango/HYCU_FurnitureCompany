@@ -1,0 +1,133 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ABC v7: 비동기 worker",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_worker.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC v6: localhost API",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_api.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC v6: 인증 업무 포털",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_portal.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구 v5: 로컬 대시보드",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_dashboard.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구 v5: 변경 실습 생성",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_changes.py",
+      "args": [
+        "create"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구 v4: 단일 연간 실행 생성",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_annual.py",
+      "args": [
+        "create",
+        "--single"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구 v2: 전체 초기화 실행",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_v2.py",
+      "args": [
+        "--reset"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구 v2: 1월 마감까지",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_v2.py",
+      "args": [
+        "--reset",
+        "--until",
+        "2027-01-31"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구 v2: 재개",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_v2.py",
+      "args": [
+        "--resume"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구: 초기화 후 실행",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "abc_furniture",
+      "args": [
+        "run",
+        "--reset"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구: 1월까지 실행",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "abc_furniture",
+      "args": [
+        "run",
+        "--reset",
+        "--until",
+        "2027-01-31"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ABC 가구: 재개",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "abc_furniture",
+      "args": [
+        "run",
+        "--resume"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

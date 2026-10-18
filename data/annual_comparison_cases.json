@@ -1,0 +1,6 @@
+{
+  "baseline": {"assembly_minutes_per_workday":120,"delay_bps":{"S01":2500,"S02":3500,"S03":1500}},
+  "capacity": {"assembly_minutes_per_workday":240,"delay_bps":{"S01":2500,"S02":3500,"S03":1500}},
+  "supply": {"assembly_minutes_per_workday":120,"delay_bps":{"S01":1250,"S02":1750,"S03":750}},
+  "note":"annual_config.json 기본 설정의 비교 설명용 자료. 실행 설정은 annual_config.json. 추가 투자비용 없음."
+}

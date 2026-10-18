@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+output/
+runtime/
+
+api_runtime/
+*.sqlite3-journal
+
+annual_runtime/
+change_runtime/
+job_examples/

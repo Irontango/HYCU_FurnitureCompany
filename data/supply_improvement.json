@@ -1,0 +1,246 @@
+{
+  "mode": "live",
+  "name": "공급 지연 개선 1/27→1/21",
+  "start": "2027-01-18",
+  "end": "2027-02-28",
+  "horizon_days": 180,
+  "events": [
+    {
+      "id": "OPEN-MULTI",
+      "date": "2027-01-18",
+      "kind": "opening",
+      "source": "OPEN-MULTI",
+      "data": {
+        "document": "OPEN-MULTI",
+        "config": {
+          "cash": 10000000,
+          "equipment": 600000,
+          "monthly_depreciation": 10000,
+          "labor_per_minute": 300,
+          "overhead_per_minute": 100,
+          "payment_days": 14,
+          "capacity": {
+            "A": 120,
+            "I": 480,
+            "K": 480
+          },
+          "customers": {
+            "C01": "사무실A",
+            "C02": "사무실B",
+            "C03": "판매점C"
+          },
+          "suppliers": {
+            "S01": "상판사",
+            "S02": "다리사",
+            "S03": "부자재사"
+          },
+          "items": {
+            "TB": {
+              "name": "기본 상판",
+              "kind": "raw",
+              "unit": "개",
+              "price": 30000,
+              "initial_qty": 4,
+              "supplier": "S01",
+              "lead": 2
+            },
+            "TP": {
+              "name": "고급 상판",
+              "kind": "raw",
+              "unit": "개",
+              "price": 60000,
+              "initial_qty": 2,
+              "supplier": "S01",
+              "lead": 2
+            },
+            "LG": {
+              "name": "공통 다리",
+              "kind": "raw",
+              "unit": "개",
+              "price": 5000,
+              "initial_qty": 20,
+              "supplier": "S02",
+              "lead": 2
+            },
+            "FT": {
+              "name": "체결부품 세트",
+              "kind": "raw",
+              "unit": "개",
+              "price": 5000,
+              "initial_qty": 6,
+              "supplier": "S03",
+              "lead": 1
+            },
+            "PK": {
+              "name": "포장 세트",
+              "kind": "raw",
+              "unit": "개",
+              "price": 5000,
+              "initial_qty": 6,
+              "supplier": "S03",
+              "lead": 1
+            },
+            "B": {
+              "name": "기본형 책상",
+              "kind": "finished",
+              "unit": "대",
+              "price": 150000
+            },
+            "P": {
+              "name": "고급형 책상",
+              "kind": "finished",
+              "unit": "대",
+              "price": 250000
+            }
+          },
+          "bom": {
+            "B": {
+              "TB": 1,
+              "LG": 4,
+              "FT": 1,
+              "PK": 1
+            },
+            "P": {
+              "TP": 1,
+              "LG": 4,
+              "FT": 1,
+              "PK": 1
+            }
+          },
+          "routing": {
+            "B": {
+              "A": 30,
+              "I": 10,
+              "K": 10
+            },
+            "P": {
+              "A": 60,
+              "I": 20,
+              "K": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ORDER-O01",
+      "date": "2027-01-18",
+      "kind": "order",
+      "source": "O01",
+      "data": {
+        "order": "O01",
+        "customer": "C01",
+        "due": "2027-01-22",
+        "lines": [
+          {
+            "id": "O01/10",
+            "product": "B",
+            "qty": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "ORDER-O02",
+      "date": "2027-01-18",
+      "kind": "order",
+      "source": "O02",
+      "data": {
+        "order": "O02",
+        "customer": "C02",
+        "due": "2027-01-25",
+        "lines": [
+          {
+            "id": "O02/10",
+            "product": "P",
+            "qty": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "ORDER-O03",
+      "date": "2027-01-18",
+      "kind": "order",
+      "source": "O03",
+      "data": {
+        "order": "O03",
+        "customer": "C03",
+        "due": "2027-01-26",
+        "lines": [
+          {
+            "id": "O03/10",
+            "product": "B",
+            "qty": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "DELAY-S02",
+      "date": "2027-01-19",
+      "kind": "delay_supplier",
+      "source": "S02",
+      "data": {
+        "supplier": "S02",
+        "purchase_date": "2027-01-18",
+        "expected": "2027-01-21",
+        "reason": "다리 공급업체 운송 지연"
+      }
+    },
+    {
+      "id": "ORDER-O04",
+      "date": "2027-01-21",
+      "kind": "order",
+      "source": "O04",
+      "data": {
+        "order": "O04",
+        "customer": "C01",
+        "due": "2027-01-26",
+        "lines": [
+          {
+            "id": "O04/10",
+            "product": "B",
+            "qty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ORDER-O05",
+      "date": "2027-01-22",
+      "kind": "order",
+      "source": "O05",
+      "data": {
+        "order": "O05",
+        "customer": "C02",
+        "due": "2027-01-29",
+        "lines": [
+          {
+            "id": "O05/10",
+            "product": "P",
+            "qty": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "ORDER-O06",
+      "date": "2027-01-25",
+      "kind": "order",
+      "source": "O06",
+      "data": {
+        "order": "O06",
+        "customer": "C03",
+        "due": "2027-02-04",
+        "lines": [
+          {
+            "id": "O06/10",
+            "product": "B",
+            "qty": 4
+          }
+        ]
+      }
+    }
+  ]
+}

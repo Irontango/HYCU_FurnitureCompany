@@ -1,0 +1,501 @@
+{
+  "name": "ABC 가구 단일 주문 기준 시나리오",
+  "start": "2027-01-01",
+  "end": "2027-12-31",
+  "events": [
+    {
+      "id": "OPEN",
+      "date": "2027-01-01",
+      "kind": "opening",
+      "source": "OPEN-2027",
+      "data": {
+        "document": "OPEN-2027",
+        "config": {
+          "cash": 10000000,
+          "equipment": 600000,
+          "monthly_depreciation": 10000,
+          "labor_per_minute": 300,
+          "overhead_per_minute": 100,
+          "payment_days": 14,
+          "capacity": {
+            "A": 480,
+            "I": 480,
+            "K": 480
+          },
+          "customers": {
+            "C01": "사무실A",
+            "C02": "사무실B",
+            "C03": "판매점C"
+          },
+          "suppliers": {
+            "S01": "상판사",
+            "S02": "다리사",
+            "S03": "부자재사"
+          },
+          "items": {
+            "TB": {
+              "name": "기본 상판",
+              "kind": "raw",
+              "unit": "개",
+              "price": 30000,
+              "initial_qty": 4,
+              "supplier": "S01",
+              "lead": 2
+            },
+            "TP": {
+              "name": "고급 상판",
+              "kind": "raw",
+              "unit": "개",
+              "price": 60000,
+              "initial_qty": 2,
+              "supplier": "S01",
+              "lead": 2
+            },
+            "LG": {
+              "name": "공통 다리",
+              "kind": "raw",
+              "unit": "개",
+              "price": 5000,
+              "initial_qty": 20,
+              "supplier": "S02",
+              "lead": 2
+            },
+            "FT": {
+              "name": "체결부품 세트",
+              "kind": "raw",
+              "unit": "개",
+              "price": 5000,
+              "initial_qty": 6,
+              "supplier": "S03",
+              "lead": 1
+            },
+            "PK": {
+              "name": "포장 세트",
+              "kind": "raw",
+              "unit": "개",
+              "price": 5000,
+              "initial_qty": 6,
+              "supplier": "S03",
+              "lead": 1
+            },
+            "B": {
+              "name": "기본형 책상",
+              "kind": "finished",
+              "unit": "대",
+              "price": 150000
+            },
+            "P": {
+              "name": "고급형 책상",
+              "kind": "finished",
+              "unit": "대",
+              "price": 250000
+            }
+          },
+          "bom": {
+            "B": {
+              "TB": 1,
+              "LG": 4,
+              "FT": 1,
+              "PK": 1
+            },
+            "P": {
+              "TP": 1,
+              "LG": 4,
+              "FT": 1,
+              "PK": 1
+            }
+          },
+          "routing": {
+            "B": {
+              "A": 30,
+              "I": 10,
+              "K": 10
+            },
+            "P": {
+              "A": 60,
+              "I": 20,
+              "K": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SO",
+      "date": "2027-01-26",
+      "kind": "order",
+      "source": "SO-001",
+      "data": {
+        "order": "SO-001",
+        "customer": "C01",
+        "due": "2027-02-03",
+        "lines": [
+          {
+            "id": "SO-001/10",
+            "product": "B",
+            "qty": 10
+          },
+          {
+            "id": "SO-001/20",
+            "product": "P",
+            "qty": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "PLAN",
+      "date": "2027-01-26",
+      "kind": "plan",
+      "source": "SO-001",
+      "data": {
+        "order": "SO-001",
+        "work_orders": [
+          {
+            "id": "WO-B001",
+            "line": "SO-001/10",
+            "operations": [
+              {
+                "center": "A",
+                "date": "2027-01-29"
+              },
+              {
+                "center": "I",
+                "date": "2027-02-01"
+              },
+              {
+                "center": "K",
+                "date": "2027-02-02"
+              }
+            ]
+          },
+          {
+            "id": "WO-P001",
+            "line": "SO-001/20",
+            "operations": [
+              {
+                "center": "A",
+                "date": "2027-02-01"
+              },
+              {
+                "center": "I",
+                "date": "2027-02-02"
+              },
+              {
+                "center": "K",
+                "date": "2027-02-03"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "PO-S01",
+      "date": "2027-01-26",
+      "kind": "purchase",
+      "source": "PO-S01",
+      "data": {
+        "po": "PO-S01",
+        "order": "SO-001",
+        "supplier": "S01",
+        "items": [
+          "TB",
+          "TP"
+        ]
+      }
+    },
+    {
+      "id": "PO-S02",
+      "date": "2027-01-26",
+      "kind": "purchase",
+      "source": "PO-S02",
+      "data": {
+        "po": "PO-S02",
+        "order": "SO-001",
+        "supplier": "S02",
+        "items": [
+          "LG"
+        ]
+      }
+    },
+    {
+      "id": "PO-S03",
+      "date": "2027-01-27",
+      "kind": "purchase",
+      "source": "PO-S03",
+      "data": {
+        "po": "PO-S03",
+        "order": "SO-001",
+        "supplier": "S03",
+        "items": [
+          "FT",
+          "PK"
+        ]
+      }
+    },
+    {
+      "id": "GR-S01",
+      "date": "2027-01-28",
+      "kind": "receipt",
+      "source": "GR-S01",
+      "data": {
+        "po": "PO-S01",
+        "receipt": "GR-S01"
+      }
+    },
+    {
+      "id": "GR-S02",
+      "date": "2027-01-28",
+      "kind": "receipt",
+      "source": "GR-S02",
+      "data": {
+        "po": "PO-S02",
+        "receipt": "GR-S02"
+      }
+    },
+    {
+      "id": "GR-S03",
+      "date": "2027-01-28",
+      "kind": "receipt",
+      "source": "GR-S03",
+      "data": {
+        "po": "PO-S03",
+        "receipt": "GR-S03"
+      }
+    },
+    {
+      "id": "MI-B",
+      "date": "2027-01-29",
+      "kind": "issue",
+      "source": "WO-B001",
+      "data": {
+        "wo": "WO-B001"
+      }
+    },
+    {
+      "id": "B-A",
+      "date": "2027-01-29",
+      "kind": "operation",
+      "source": "WO-B001",
+      "data": {
+        "wo": "WO-B001",
+        "center": "A"
+      }
+    },
+    {
+      "id": "CLOSE-01",
+      "date": "2027-01-31",
+      "kind": "close",
+      "source": "CLOSE-2027-01",
+      "data": {}
+    },
+    {
+      "id": "MI-P",
+      "date": "2027-02-01",
+      "kind": "issue",
+      "source": "WO-P001",
+      "data": {
+        "wo": "WO-P001"
+      }
+    },
+    {
+      "id": "P-A",
+      "date": "2027-02-01",
+      "kind": "operation",
+      "source": "WO-P001",
+      "data": {
+        "wo": "WO-P001",
+        "center": "A"
+      }
+    },
+    {
+      "id": "B-I",
+      "date": "2027-02-01",
+      "kind": "operation",
+      "source": "WO-B001",
+      "data": {
+        "wo": "WO-B001",
+        "center": "I"
+      }
+    },
+    {
+      "id": "P-I",
+      "date": "2027-02-02",
+      "kind": "operation",
+      "source": "WO-P001",
+      "data": {
+        "wo": "WO-P001",
+        "center": "I"
+      }
+    },
+    {
+      "id": "B-K",
+      "date": "2027-02-02",
+      "kind": "operation",
+      "source": "WO-B001",
+      "data": {
+        "wo": "WO-B001",
+        "center": "K"
+      }
+    },
+    {
+      "id": "FG-B",
+      "date": "2027-02-02",
+      "kind": "complete",
+      "source": "WO-B001",
+      "data": {
+        "wo": "WO-B001"
+      }
+    },
+    {
+      "id": "P-K",
+      "date": "2027-02-03",
+      "kind": "operation",
+      "source": "WO-P001",
+      "data": {
+        "wo": "WO-P001",
+        "center": "K"
+      }
+    },
+    {
+      "id": "FG-P",
+      "date": "2027-02-03",
+      "kind": "complete",
+      "source": "WO-P001",
+      "data": {
+        "wo": "WO-P001"
+      }
+    },
+    {
+      "id": "SHIP",
+      "date": "2027-02-03",
+      "kind": "ship",
+      "source": "SH-001",
+      "data": {
+        "order": "SO-001",
+        "shipment": "SH-001"
+      }
+    },
+    {
+      "id": "PAY-S01",
+      "date": "2027-02-11",
+      "kind": "settle",
+      "source": "PO-S01",
+      "data": {
+        "open_item": "GR-S01"
+      }
+    },
+    {
+      "id": "PAY-S02",
+      "date": "2027-02-11",
+      "kind": "settle",
+      "source": "PO-S02",
+      "data": {
+        "open_item": "GR-S02"
+      }
+    },
+    {
+      "id": "PAY-S03",
+      "date": "2027-02-11",
+      "kind": "settle",
+      "source": "PO-S03",
+      "data": {
+        "open_item": "GR-S03"
+      }
+    },
+    {
+      "id": "RECEIVE",
+      "date": "2027-02-17",
+      "kind": "settle",
+      "source": "SO-001",
+      "data": {
+        "open_item": "SH-001"
+      }
+    },
+    {
+      "id": "CLOSE-02",
+      "date": "2027-02-28",
+      "kind": "close",
+      "source": "CLOSE-2027-02",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-03",
+      "date": "2027-03-31",
+      "kind": "close",
+      "source": "CLOSE-2027-03",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-04",
+      "date": "2027-04-30",
+      "kind": "close",
+      "source": "CLOSE-2027-04",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-05",
+      "date": "2027-05-31",
+      "kind": "close",
+      "source": "CLOSE-2027-05",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-06",
+      "date": "2027-06-30",
+      "kind": "close",
+      "source": "CLOSE-2027-06",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-07",
+      "date": "2027-07-31",
+      "kind": "close",
+      "source": "CLOSE-2027-07",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-08",
+      "date": "2027-08-31",
+      "kind": "close",
+      "source": "CLOSE-2027-08",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-09",
+      "date": "2027-09-30",
+      "kind": "close",
+      "source": "CLOSE-2027-09",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-10",
+      "date": "2027-10-31",
+      "kind": "close",
+      "source": "CLOSE-2027-10",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-11",
+      "date": "2027-11-30",
+      "kind": "close",
+      "source": "CLOSE-2027-11",
+      "data": {}
+    },
+    {
+      "id": "CLOSE-12",
+      "date": "2027-12-31",
+      "kind": "close",
+      "source": "CLOSE-2027-12",
+      "data": {}
+    },
+    {
+      "id": "YEAR-CLOSE",
+      "date": "2027-12-31",
+      "kind": "year_close",
+      "source": "YEAR-2027",
+      "data": {}
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[project]
+name = "abc-furniture-simulator"
+version = "7.0.0"
+description = "Manufacturing ERP/MES learning simulator with authenticated durable jobs"
+requires-python = ">=3.11"
+dependencies = []
+
+
+[project.optional-dependencies]
+dashboard = ["streamlit==1.66.0", "pandas==2.2.3", "altair==6.3.0"]
+
+api = ["fastapi==0.143.3", "uvicorn==0.54.0"]
