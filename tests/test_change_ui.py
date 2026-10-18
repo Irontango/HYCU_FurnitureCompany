@@ -24,13 +24,13 @@ class ChangeUITests(unittest.TestCase):
   info=self.store.info(rid);a.date_input(key='change_asof_'+rid+'_'+str(info['revision'])).set_value(date(2027,1,18)).run();self.ok(a)
   self.assertEqual(4,self.store.view(rid,'2027-01-18')['orders'][0]['qty']);self.assertFalse(any(b.key=='change_approve' for b in a.button))
  def test_cancel_export_and_blocked_error_message(self):
-  rid=self.store.create(json.loads((ROOT/'data/change_scenario.json').read_text()),'2027-01-18');a=self.app()
+  rid=self.store.create(json.loads((ROOT/'data/change_scenario.json').read_text(encoding='utf-8')),'2027-01-18');a=self.app()
   a.selectbox(key='change_action').set_value('cancel');a.text_area(key='change_patch_'+rid+'_R1').set_value('{}');a.text_input(key='change_reason').set_value('전체 취소');a.button(key='change_request_submit').click().run();self.ok(a)
   for key in ('change_submit','change_analyze','change_approve'):a.button(key=key).click().run();self.ok(a)
   a.date_input(key='change_target_'+rid).set_value(date(2027,1,19));a.button(key='change_advance').click().run();self.ok(a);a.button(key='change_export').click().run();self.ok(a)
   self.assertTrue((self.store.root/rid/'reports/change_audit.csv').exists());self.assertTrue(any('cancelled' in str(d.value) for d in a.dataframe))
   a.button(key='change_approve').click().run();self.ok(a);self.assertTrue(a.error)
  def test_existing_order_detail_forks_without_changing_original(self):
-  old=RunStore(self.t.name+'/runs');s=json.loads((ROOT/'data/change_scenario.json').read_text());r=old.create(s);old.advance(r['id'],'until','2027-01-18');blob=old.database(r['id']).read_bytes()
+  old=RunStore(self.t.name+'/runs');s=json.loads((ROOT/'data/change_scenario.json').read_text(encoding='utf-8'));r=old.create(s);old.advance(r['id'],'until','2027-01-18');blob=old.database(r['id']).read_bytes()
   a=AppTest.from_file(ROOT/'app.py',default_timeout=60).run();a.radio(key='nav').set_value('수주·납기').run();a.button(key='fork_control').click().run();self.ok(a)
   self.assertEqual('주문 변경·승인',a.radio(key='nav').value);self.assertEqual(1,len(self.store.list()));self.assertEqual(blob,old.database(r['id']).read_bytes())

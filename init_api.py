@@ -17,9 +17,9 @@ def main():
    else:print(username+' 생성 완료')
  else:
   store=ChangeStore(root/'business')
-  if a.command=='demo':identity=store.create(json.loads((ROOT/'data/change_scenario.json').read_text()),'2027-01-18','API 독립 실습')
+  if a.command=='demo':identity=store.create(json.loads((ROOT/'data/change_scenario.json').read_text(encoding='utf-8')),'2027-01-18','API 독립 실습')
   else:
    if not a.scenario or not a.database:p.error('--scenario와 --database가 필요합니다')
-   identity=store.fork(json.loads(Path(a.scenario).read_text()),a.database,origin='trusted-local-import')
+   identity=store.fork(json.loads(Path(a.scenario).read_text(encoding='utf-8')),a.database,origin='trusted-local-import')
   print(identity)
 if __name__=='__main__':main()

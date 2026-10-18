@@ -16,7 +16,7 @@ def render(root):
  st.caption('로컬 실습용 사용자 표시이며 보안 인증 기능이 아닙니다. 실제 적용은 다음 근무일의 업무 이벤트입니다.')
  with st.expander('새 변경 운영 실습',expanded=not store.list()):
   if st.button('독립 검증 사례 생성',key='change_demo_create'):
-   rid=store.create(json.loads((root/'data/change_scenario.json').read_text()),'2027-01-18');st.session_state['control_id']=rid
+   rid=store.create(json.loads((root/'data/change_scenario.json').read_text(encoding='utf-8')),'2027-01-18');st.session_state['control_id']=rid
  available=store.list()
  if not available:st.info('사례를 생성하거나 기존 수주 화면에서 운영 복사본을 만드세요.');return
  byid={r['id']:r for r in available}

@@ -38,7 +38,7 @@ class PortalTests(unittest.TestCase):
   con=sqlite3.connect(self.server.root/'auth.sqlite3');con.execute('UPDATE sessions SET expires=0');con.commit();con.close();a.run();self.ok(a);self.assertTrue(a.error);a.button(key='api_relogin').click().run();self.ok(a);self.assertTrue(a.text_input(key='login_username'))
  def test_http_only_import_boundary(self):
   for name in ('portal_app.py','abc_furniture/portal_client.py'):
-   source=(ROOT/name).read_text();tree=ast.parse(source)
+   source=(ROOT/name).read_text(encoding='utf-8');tree=ast.parse(source)
    for node in ast.walk(tree):
     if isinstance(node,ast.Import):mods=[a.name for a in node.names]
     elif isinstance(node,ast.ImportFrom):mods=[node.module or '']

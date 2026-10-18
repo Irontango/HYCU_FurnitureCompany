@@ -8,7 +8,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--reuse-annual',action='store_true');a=p.parse_args();folder=ROOT/'output/validation'
  import generate_validation
  if generate_validation.generate():return 1
- (folder/'v6_legacy_validation.md').write_text((ROOT/'VALIDATION_REPORT.md').read_text())
+ (folder/'v6_legacy_validation.md').write_text((ROOT/'VALIDATION_REPORT.md').read_text(encoding='utf-8'),encoding='utf-8')
  if not a.reuse_annual:subprocess.run([sys.executable,'tests/replay_v4_matrix.py'],cwd=ROOT,check=True)
  for suffix in ('csv','json'):shutil.copyfile(folder/('v5_annual_replay.'+suffix),folder/('v6_annual_replay.'+suffix))
  subprocess.run([sys.executable,'tests/http_api_smoke.py'],cwd=ROOT,check=True)
@@ -17,10 +17,10 @@ def main():
   for n in z.namelist():
    path=ROOT/'tests'/Path(n).name;preserved.append(dict(file=path.name,identical=path.read_bytes()==z.read(n)))
  (folder/'v6_test_preservation.csv').write_bytes(csv_bytes(preserved));assert all(x['identical'] for x in preserved)
- log=(folder/'test_results.txt').read_text();assert '\nOK\n' in log
+ log=(folder/'test_results.txt').read_text(encoding='utf-8');assert '\nOK\n' in log
  totals='; '.join(x for x in log.splitlines() if x.startswith('Ran ') or x=='OK')
- annual=json.loads((folder/'v6_annual_replay.json').read_text());assert annual['total']==annual['passed']==31
- http=json.loads((folder/'v6_http_smoke.json').read_text());assert http['result']=='PASS' and http['portal_localhost_health']
+ annual=json.loads((folder/'v6_annual_replay.json').read_text(encoding='utf-8'));assert annual['total']==annual['passed']==31
+ http=json.loads((folder/'v6_http_smoke.json').read_text(encoding='utf-8'));assert http['result']=='PASS' and http['portal_localhost_health']
  with (folder/'reference_comparison.csv').open(encoding='utf-8-sig') as f:refs=list(csv.DictReader(f))
  assert len(refs)==46
  checks=[
@@ -73,6 +73,6 @@ def main():
 
 `python tests/validate_v6.py`는 전체 테스트·46기준값·기존학습서버·31연간입력·실제HTTP/포털서버를 재실행하고 이 보고서를 갱신한다. 이미 실행한31입력 결과를 재사용할 때만 --reuse-annual을 사용한다. 모든 신규 검증 인증정보는 임시 폴더에서 생성·삭제하고 ZIP에는 유효한 계정/비밀번호/토큰을 넣지 않는다.
 '''
- (ROOT/'VALIDATION_REPORT.md').write_text(report);print('v6 PASS:',totals,'46 references, 31 annual, actual HTTP + portal')
+ (ROOT/'VALIDATION_REPORT.md').write_text(report,encoding='utf-8');print('v6 PASS:',totals,'46 references, 31 annual, actual HTTP + portal')
  return 0
 if __name__=='__main__':sys.exit(main())

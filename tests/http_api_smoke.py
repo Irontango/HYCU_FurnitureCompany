@@ -13,7 +13,7 @@ def main():
    data=PortalClient(server.url).call('POST','/auth/login',dict(username=user,password=server.passwords[user]));clients[user]=PortalClient(server.url,data['access_token'])
   sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close()
   env=dict(os.environ,ABC_API_URL=server.url)
-  with open(server.root/'portal.log','w') as log:
+  with open(server.root/'portal.log','w',encoding='utf-8') as log:
    process=subprocess.Popen([sys.executable,'-m','streamlit','run','portal_app.py','--server.address=127.0.0.1','--server.port='+str(port),'--server.headless=true','--browser.gatherUsageStats=false'],cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
    try:
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}));end=time.monotonic()+20
@@ -44,6 +44,6 @@ def main():
   try:clients['viewer'].call('GET','/auth/me');raise AssertionError('logout not revoked')
   except PortalError as exc:assert exc.status==401
  result=dict(result='PASS',actual_http=True,portal_localhost_health=True,browser_visual_verified=False,steps=steps,applied=True,previous_day_qty=4,export_secret_scan='PASS',logout_revoked=True,elapsed=time.monotonic()-started)
- folder=ROOT/'output/validation';folder.mkdir(parents=True,exist_ok=True);(folder/'v6_http_smoke.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps(result,ensure_ascii=False))
+ folder=ROOT/'output/validation';folder.mkdir(parents=True,exist_ok=True);(folder/'v6_http_smoke.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
  return 0
 if __name__=='__main__':sys.exit(main())

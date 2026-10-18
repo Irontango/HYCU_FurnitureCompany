@@ -22,13 +22,13 @@ class AnnualUITests(unittest.TestCase):
         self.assertEqual(1,len(self.store.list()));identity=self.store.list()[0]['id']
         a.button(key='annual_progress').click().run();self.ok(a)
         r=self.store.runs(identity)[0];self.assertEqual('ok',r['status'])
-        saved=json.loads((self.store.folder(r['id'])/'summary.json').read_text());self.assertEqual(r['summary'],saved)
+        saved=json.loads((self.store.folder(r['id'])/'summary.json').read_text(encoding='utf-8'));self.assertEqual(r['summary'],saved)
         # All displayed stats are generated from the same service report.
         profit=self.store.report(identity)['statistics'][0]['mean'];self.assertEqual(saved['profit'],profit)
         self.assertTrue(any('profit' in str(d.value) for d in a.dataframe));before=r['elapsed'];a.run();self.ok(a);self.assertEqual(before,self.store.runs(identity)[0]['elapsed'])
         a.button(key='annual_details').click().run();self.ok(a);self.assertTrue((self.store.folder(r['id'])/'reports'/'journals.csv').exists())
     def test_comparison_and_errors_render(self):
-        c=json.loads((ROOT/'data/annual_config.json').read_text());c.update(end='2027-01-31',replications=1)
+        c=json.loads((ROOT/'data/annual_config.json').read_text(encoding='utf-8'));c.update(end='2027-01-31',replications=1)
         identity=self.store.create(c);self.store.progress(identity,3)
         a=self.app();self.ok(a);self.assertTrue(any('baseline' in str(d.value) for d in a.dataframe))
         self.assertTrue(any('baseline' in str(d.value) for d in a.dataframe))

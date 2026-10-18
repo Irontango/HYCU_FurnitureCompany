@@ -19,7 +19,7 @@ from abc_furniture.planner import fingerprint
 ROOT=Path(__file__).resolve().parents[1]
 
 def config(end='2027-01-31'):
-    c=json.loads((ROOT/'data/annual_config.json').read_text());c.update(end=end,replications=1)
+    c=json.loads((ROOT/'data/annual_config.json').read_text(encoding='utf-8'));c.update(end=end,replications=1)
     return c
 
 def digest(db):return fingerprint(list(db.iterdump()))
@@ -142,10 +142,10 @@ class AnnualTests(unittest.TestCase):
             bad=copy.deepcopy(c);bad.update(change)
             with self.assertRaises(BusinessError):validate(bad)
     def test_cli_service_and_saved_metrics_same(self):
-        c=config();p=Path(self.temp.name)/'input.json';p.write_text(json.dumps(c))
+        c=config();p=Path(self.temp.name)/'input.json';p.write_text(json.dumps(c),encoding='utf-8')
         rid=subprocess.check_output([sys.executable,'run_annual.py','create','--root',self.temp.name,'--config',str(p),'--single'],cwd=ROOT,text=True).strip()
         subprocess.check_call([sys.executable,'run_annual.py','progress','--root',self.temp.name,'--id',rid],cwd=ROOT,stdout=subprocess.DEVNULL)
-        run=self.store.runs(rid)[0];saved=json.loads((self.store.folder(run['id'])/'summary.json').read_text())
+        run=self.store.runs(rid)[0];saved=json.loads((self.store.folder(run['id'])/'summary.json').read_text(encoding='utf-8'))
         self.assertEqual(saved,run['summary']);self.assertEqual(saved,self.store.details(run['id']))
         self.assertEqual(b'\xef\xbb\xbf',(Path(self.temp.name)/rid/'runs.csv').read_bytes()[:3])
 

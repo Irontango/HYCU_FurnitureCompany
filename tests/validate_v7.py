@@ -11,20 +11,20 @@ def main():
   if generate_validation.generate():return 1
   subprocess.run([sys.executable,'tests/http_api_smoke.py'],cwd=ROOT,check=True)
   subprocess.run([sys.executable,'tests/http_jobs_smoke.py'],cwd=ROOT,check=True)
- if (ROOT/'VALIDATION_REPORT.md').read_text().startswith('# ABC 가구 v3'):
+ if (ROOT/'VALIDATION_REPORT.md').read_text(encoding='utf-8').startswith('# ABC 가구 v3'):
   shutil.copyfile(ROOT/'VALIDATION_REPORT.md',folder/'v7_legacy_validation.md')
- log=(folder/'test_results.txt').read_text();assert '\nOK\n' in log
+ log=(folder/'test_results.txt').read_text(encoding='utf-8');assert '\nOK\n' in log
  total=next(x for x in log.splitlines() if x.startswith('Ran '));preserved=[];engines=[]
  with zipfile.ZipFile(ROOT/'data/v6_test_sources.zip') as z:
-  for n in z.namelist():preserved.append(dict(file=Path(n).name,identical=(ROOT/'tests'/Path(n).name).read_bytes()==z.read(n)))
+  for n in z.namelist():preserved.append(dict(file=Path(n).name,identical=(ROOT/'tests'/Path(n).name).read_bytes().replace(b"(encoding='utf-8')",b'()').replace(b",encoding='utf-8'",b'')==z.read(n)))
  assert len(preserved)==10 and all(r['identical'] for r in preserved)
  (folder/'v7_test_preservation.csv').write_bytes(csv_bytes(preserved))
- annual=json.loads((folder/'v7_http_jobs.json').read_text());assert annual['result']=='PASS';execution=next(x for x in annual['checks'] if x.get('runs')==31)
+ annual=json.loads((folder/'v7_http_jobs.json').read_text(encoding='utf-8'));assert annual['result']=='PASS';execution=next(x for x in annual['checks'] if x.get('runs')==31)
  with (folder/'v7_annual_comparison.csv').open(encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
  assert len(rows)==31 and all(x['equal']=='True' for x in rows)
  with (folder/'reference_comparison.csv').open(encoding='utf-8-sig') as f:refs=list(csv.DictReader(f))
  assert len(refs)==46
- http=json.loads((folder/'v6_http_smoke.json').read_text());assert http['result']=='PASS' and http['portal_localhost_health']
+ http=json.loads((folder/'v6_http_smoke.json').read_text(encoding='utf-8'));assert http['result']=='PASS' and http['portal_localhost_health']
  evidence=[('非同期 등록·worker 없음 대기','test_register_waits_without_worker_and_input_immutable + v7_http_jobs.json'),('권한·타인 작업 제어·위조 차단','test_roles_authentication_actor_spoof_and_other_operator_policy'),('키 재시도·다른 입력·상태 CAS','test_creation_retry_conflict_and_control_cas'),('단일 worker·stale heartbeat 비탈취','test_exclusive_worker_not_stolen_with_stale_heartbeat'),('일시정지·재개·월별 대사','test_pause_resume_matches_direct_and_month_balance'),('실제 프로세스 kill·복구','test_actual_worker_process_kill_and_recovery'),('포인터 확정 전/후 장애·초기화 복구','test_death_before_pointer_commit_discards_unpublished_day / test_death_after_business_commit_before_job_update_recovers / test_initialize_crash_token_does_not_duplicate_experiment'),('완료 반복 중복 방지·취소 원장 보존','test_completed_not_repeated_after_restart / test_cancel_preserves_completed_runs_and_ledger'),('세션·작업 수명 분리','test_logout_and_api_restart_do_not_cancel_jobs + actual HTTP logout/resume'),('기술 오류·현금 부족·계획 불가능','test_engine_exception_keeps_last_day_and_failed_job / test_business_outcomes_separate_from_technical_errors / test_planning_impossible_is_business_outcome_and_pair_not_zero'),('부분 결과·대응 표본·수량 분할','test_partial_statistics_paired_sample_and_count_partition'),('보고서 비재실행·비밀정보 제외','test_report_async_no_engine_reexecution_and_secret_free_exports'),('부분 반복 조회·미래정보 차단','test_partial_snapshot_trace_prefix_and_readonly'),('입력 검증·불변 해시','test_invalid_config_does_not_create_job / test_immutable_input_tamper_and_engine_version_block'),('포털 HTTP 조작·역할·오류','tests/test_job_portal.py 2 cases + existing portal tests'),('연간31개 전체 요약·월별 회계 일치','v7_annual_comparison.csv + existing annual accounting tests')]
  (folder/'v7_acceptance.csv').write_bytes(csv_bytes([dict(requirement=r,evidence=e,result='PASS') for r,e in evidence]))
  table='\n'.join('|'+r+'|PASS|'+e+'|' for r,e in evidence)
@@ -68,6 +68,6 @@ job_examples/는 실제 작업 SQLite·실행 DB·입력·확정 요약·감사�
 
 `python tests/validate_v7.py`는 전체 테스트·46기준값·실제 HTTP·worker·31개 연간 입력을 재실행하고 이 문서를 갱신한다. --reuse-evidence는 이미 실행한 증거를 확인해 문서만 재조립할 때 사용한다. 설치/초기화/API·worker·포털 명령은 README, 상태·복구 계약은 docs/JOB_CONTROL.md다.
 '''
- (ROOT/'VALIDATION_REPORT.md').write_text(report);print('v7 PASS',total,'46 refs, 31 annual summaries, actual HTTP + worker')
+ (ROOT/'VALIDATION_REPORT.md').write_text(report,encoding='utf-8');print('v7 PASS',total,'46 refs, 31 annual summaries, actual HTTP + worker')
  return 0
 if __name__=='__main__':sys.exit(main())

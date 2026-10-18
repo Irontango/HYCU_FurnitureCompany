@@ -24,7 +24,7 @@ def install_jobs(app,root,current,permitted,StrictModel):
  @app.get('/job-template')
  def template(req:Request,u=Depends(current)):
   from pathlib import Path
-  return envelope(req,json.loads((Path(__file__).resolve().parents[1]/'data/annual_config.json').read_text()))
+  return envelope(req,json.loads((Path(__file__).resolve().parents[1]/'data/annual_config.json').read_text(encoding='utf-8')))
  @app.post('/jobs',status_code=202)
  def create_job(body:CreateJob,req:Request,u=Depends(current),key:str|None=Header(None,alias='Idempotency-Key')):return operate(req,u,key,'create',body.model_dump())
  @app.get('/jobs')

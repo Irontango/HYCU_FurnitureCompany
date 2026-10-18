@@ -22,7 +22,7 @@ class ApiTests(unittest.TestCase):
  def setUp(self):
   import shutil
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name);shutil.copyfile(Path(self.template.name)/'auth.sqlite3',self.root/'auth.sqlite3')
-  self.store=ChangeStore(self.root/'business');self.rid=self.store.create(json.loads((ROOT/'data/change_scenario.json').read_text()),'2027-01-18')
+  self.store=ChangeStore(self.root/'business');self.rid=self.store.create(json.loads((ROOT/'data/change_scenario.json').read_text(encoding='utf-8')),'2027-01-18')
   self.now=[1000.0];self.app=create_app(self.root,session_ttl=30,clock=lambda:self.now[0]);self.client=TestClient(self.app);self.addCleanup(self.client.close);self.tokens={}
  def token(self,user):
   if user not in self.tokens:
@@ -92,7 +92,7 @@ class ApiTests(unittest.TestCase):
  def test_idempotency_scope_user_operation_and_run(self):
   a=self.post('sales','/requests',dict(order='R1',action='cancel',patch={},reason='a'),key='shared');b=self.post('other','/requests',dict(order='R2',action='cancel',patch={},reason='b'),key='shared');self.assertEqual(200,b.status_code);self.assertNotEqual(a.json()['data'],b.json()['data'])
   q=a.json()['data'];self.assertEqual(200,self.post('sales','/requests/'+q+'/submit',key='shared').status_code)
-  second=self.store.create(json.loads((ROOT/'data/change_scenario.json').read_text()),'2027-01-18');r=self.client.post('/runs/'+second+'/requests',json=dict(expected_revision=0,order='R1',action='cancel',patch={},reason='a'),headers=self.headers('sales','shared'));self.assertEqual(200,r.status_code);self.assertNotEqual(q,r.json()['data'])
+  second=self.store.create(json.loads((ROOT/'data/change_scenario.json').read_text(encoding='utf-8')),'2027-01-18');r=self.client.post('/runs/'+second+'/requests',json=dict(expected_revision=0,order='R1',action='cancel',patch={},reason='a'),headers=self.headers('sales','shared'));self.assertEqual(200,r.status_code);self.assertNotEqual(q,r.json()['data'])
  def test_missing_key_invalid_dates_quantities_and_extra_fields(self):
   body=dict(expected_revision=0,order='R1',action='cancel',patch={},reason='취소');r=self.client.post('/runs/'+self.rid+'/requests',headers=self.headers('sales'),json=body);self.assertEqual(422,r.status_code)
   for patch in [{'quantities':{'R1/10':0}},{'quantities':{'R1/10':2.5}},{'due':'bad'}]:

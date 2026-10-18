@@ -16,7 +16,7 @@ class JobTests(unittest.TestCase):
   self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name);self.app=create_app(self.root);self.store=self.app.state.jobs;self.client=TestClient(self.app);self.addCleanup(self.client.close);self.passwords={};self.headers={}
   for user,roles in [('op',['operator']),('second',['operator']),('viewer',['viewer']),('sales',['sales']),('planner',['planner']),('approver',['approver'])]:
    p=secrets.token_urlsafe(24);self.passwords[user]=p;self.app.state.auth.create_user(user,p,roles);r=self.client.post('/auth/login',json=dict(username=user,password=p));self.headers[user]={'Authorization':'Bearer '+r.json()['access_token']}
-  self.config=json.loads((ROOT/'data/annual_config.json').read_text());self.config.update(replications=1,end='2027-02-02')
+  self.config=json.loads((ROOT/'data/annual_config.json').read_text(encoding='utf-8'));self.config.update(replications=1,end='2027-02-02')
  def request(self,path,body,user='op',key=None):return self.client.post(path,json=body,headers=dict(self.headers[user],**{'Idempotency-Key':key or uuid.uuid4().hex}))
  def create(self,kind='single',config=None):
   r=self.request('/jobs',dict(kind=kind,config=config or self.config));self.assertEqual(202,r.status_code,r.text);return r.json()['job_id']

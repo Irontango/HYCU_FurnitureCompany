@@ -15,7 +15,7 @@ def render(root):
     store=ExperimentStore(os.environ.get('ABC_ANNUAL_DIR',str(root/'annual_runtime')))
     st.subheader('연간 자동 운영 · 몬테카를로')
     st.caption('학습용 가정 · 월별 체크포인트 · 성공 반복 조건부 통계 · 실패는 별도 집계 · 투자비 가정 없음')
-    default=json.loads((root/'data/annual_config.json').read_text())
+    default=json.loads((root/'data/annual_config.json').read_text(encoding='utf-8'))
     with st.expander('수요·공급 변동 설정과 새 실험',expanded=not store.list()):
         with st.form('annual_create'):
             kind=st.selectbox('실행 종류',['단일 연간 실행','3개 사례 반복 비교'],key='annual_kind')

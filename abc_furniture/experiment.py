@@ -121,7 +121,7 @@ class ExperimentStore:
     def database(self,run_id):
         with self.catalog() as db:r=db.execute('SELECT dbfile FROM runs WHERE id=?',(run_id,)).fetchone()
         require(r is not None,'실행 없음');return self.folder(run_id)/r[0]
-    def input(self,run_id):return json.loads((self.folder(run_id)/'scenario.json').read_text())
+    def input(self,run_id):return json.loads((self.folder(run_id)/'scenario.json').read_text(encoding='utf-8'))
     def create(self,config,cases=CASES,token=None):
         config=validate(config);cases=list(cases)
         require(bool(cases) and len(set(cases))==len(cases) and all(c in CASES for c in cases),'비교 사례 오류')
@@ -167,7 +167,7 @@ class ExperimentStore:
                 statuses="('pending','running','paused','cash_shortfall','planning_impossible','error')" if retry_failed else "('pending','running','paused')"
                 row=cat.execute(f'SELECT * FROM runs WHERE experiment=? AND status IN {statuses} '+('AND (clock IS NULL OR clock<?) ' if until else '')+'ORDER BY rep,case_name LIMIT 1',(identity,until) if until else (identity,)).fetchone()
                 if not row:break
-                r=dict(row);folder=self.root/identity/r['id'];s=json.loads((folder/'scenario.json').read_text())
+                r=dict(row);folder=self.root/identity/r['id'];s=json.loads((folder/'scenario.json').read_text(encoding='utf-8'))
                 require(s==scenario(experiment['config'],r['rep'],r['case_name']),'저장된 입력 변경 감지')
                 end=until or s['end'];start_time=time.monotonic();clock=r['clock'];summary=None
                 status='paused';error=''
