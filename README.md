@@ -151,3 +151,68 @@ http_jobs_smoke는 실제 API+별도 worker로 중단/재개와 연간31개를 �
 로컬 단일 회사·단일 머신 전용이다. 외부 공개/SSO/분산 worker/생산 착수 후 변경/부분출하/반품은 범위 밖이다. 실제 브라우저 시각 배치는 미확인이다.
 
 선택 반복의 현재 상태 조회는 확정 체크포인트의 주문·월별 손익/재무상태·능력을 표시한다. 조회한 through를 표시하며 다음 조회까지 같은 스냅샷을 보여준다. 상세 CSV 생성은 별도 보고서 작업이다.
+
+## 폴더 구조
+
+```text
+h03_simul_furniture7_GPT/
+├─ abc_furniture/          업무 엔진·서비스·API·UI 패키지(30개 모듈, 아래 표)
+├─ data/                   시나리오·설정 JSON, 이전 버전 테스트 원본 zip
+├─ docs/                   업무 규칙·데이터 모델·API·작업 제어 문서, openapi.json
+│  └─ v1/ … v6/            이전 버전 README·ARCHITECTURE·VALIDATION_REPORT 등 보존본
+├─ tests/                  unittest(test_*.py)와 직접 실행하는 검증 스크립트
+├─ examples/               HTTP API·작업 예제(api_workflow.py, jobs_workflow.py)
+├─ .streamlit/config.toml  Streamlit 설정
+├─ .vscode/launch.json     VS Code 실행 구성
+├─ app.py                  무인증 학습 대시보드(Streamlit, run_dashboard.py로 실행)
+├─ portal_app.py           인증 운영 포털(Streamlit, run_portal.py로 실행, HTTP만 사용)
+├─ run_api.py              FastAPI 서버(127.0.0.1:8000)
+├─ run_worker.py           연간 작업을 처리하는 별도 worker 프로세스
+├─ run_portal.py / run_dashboard.py   포털(8502)·학습 대시보드(8501) 실행
+├─ run_annual.py / run_changes.py / run_v2.py   연간·변경 운영·v2 CLI
+├─ init_api.py             API 사용자 생성·운영 사례 초기화
+├─ import_job_examples.py  job_examples/를 api_runtime/으로 복사
+├─ prepare_annual.py / prepare_changes.py / prepare_demo.py   실습용 런타임 데이터 생성
+├─ README.md · ARCHITECTURE.md · WALKTHROUGH.md · VALIDATION_REPORT.md · CLAUDE.md
+├─ SHA256SUMS.txt          배포 파일 해시 목록
+└─ pyproject.toml · requirements.txt
+```
+
+### abc_furniture/ 모듈
+
+|구분|모듈|역할|
+|---|---|---|
+|업무 엔진|engine.py|도메인 명령(재고·생산·출하 등). 시나리오별 수량·날짜를 하드코딩하지 않는다|
+||db.py · accounting.py|SQLite 저장, 정수 원 복식부기 원장|
+||calendar.py · simulation.py|평일 달력, 날짜 진행에 따라 데이터 기반 명령 실행|
+||planner.py · live_simulation.py|읽기 전용 후방/전방 계획기, 미래 입력을 넘기지 않는 일별 온라인 시뮬레이션|
+||reports.py|원장 기반 UTF-8 BOM CSV 보고서|
+|v2 계획|advanced.py · advanced_db.py · advanced_reports.py|다중 주문 계획 이력·능력/자재 예측 보고서|
+||scenario_editor.py|복사본 기반 시나리오 편집·검증|
+|실행·대시보드|run_service.py · dashboard_view.py|격리 실행·copy-on-write 진행, 대시보드 조회 모델|
+|변경 통제|change_domain.py · change_service.py · change_view.py · change_ui.py|주문 변경 명령, 불변 리비전 운영, 조회, 승인 화면|
+|연간·몬테카를로|annual_model.py · experiment.py · annual_ui.py|키 기반 외생 난수, 연간 실행·배치 통계, 화면|
+|API·인증|api_app.py · api_service.py · api_security.py|인증 FastAPI 앱, 감사 포함 서비스 경계, 로컬 인증|
+|작업 대기열|jobs.py · job_api.py · job_portal.py · portal_client.py|영속 작업 저장소·worker, 작업 API, 포털 화면, HTTP 클라이언트|
+|진입점|\_\_main\_\_.py|`python -m abc_furniture` v1 CLI|
+
+### tests/
+
+- `test_*.py` 12개: `python -m unittest discover -s tests -v`로 실행한다(158개). `api_harness.py`는 테스트용 API 서버 도우미다.
+- 검증 스크립트(직접 실행): `validate_v4~v7.py`, `http_smoke.py`, `http_api_smoke.py`, `http_jobs_smoke.py`, `replay_v4_matrix.py`, `generate_validation.py`. 일부는 아래 런타임 폴더가 있어야 한다.
+
+### data/
+
+- 시나리오·설정: `scenario.json`, `multi_order.json`, `change_scenario.json`, `annual_config.json`, `annual_deterministic.json`, `annual_comparison_cases.json`, `capacity_increase.json`, `supply_improvement.json`
+- 보존 근거: `v4/v5/v6_test_sources.zip`(이전 버전 테스트 원본), `v6_engine_hashes.json`
+
+### Git에 포함되지 않는 폴더(실행 중 생성)
+
+|폴더|만드는 곳|
+|---|---|
+|runtime/|app.py·prepare_demo.py의 학습 대시보드 실행(`ABC_DATA_DIR`로 변경 가능)|
+|annual_runtime/|prepare_annual.py(연간 실습 결과)|
+|change_runtime/|prepare_changes.py(변경 운영 A~G 사례)|
+|api_runtime/|run_api.py·run_worker.py·init_api.py(인증 DB·작업 대기열, `ABC_API_DIR`로 변경 가능)|
+|output/|`python -m abc_furniture`·run_v2.py 보고서, output/validation 검증 결과|
+|job_examples/|배포 ZIP에만 포함된 완료 작업 예시(import_job_examples.py가 읽음)|
