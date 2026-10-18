@@ -11,9 +11,9 @@ def main():
     # The legacy generator retains all 46 independent v1/v2 comparisons and HTTP smoke.
     import generate_validation
     status=generate_validation.generate()
-    legacy_report=(ROOT/'VALIDATION_REPORT.md').read_text()
-    (ROOT/'output/validation/v4_legacy_validation.md').write_text(legacy_report)
-    store=ExperimentStore(ROOT/'annual_runtime');index=json.loads((ROOT/'annual_runtime/demo_index.json').read_text())
+    legacy_report=(ROOT/'VALIDATION_REPORT.md').read_text(encoding='utf-8')
+    (ROOT/'output/validation/v4_legacy_validation.md').write_text(legacy_report,encoding='utf-8')
+    store=ExperimentStore(ROOT/'annual_runtime');index=json.loads((ROOT/'annual_runtime/demo_index.json').read_text(encoding='utf-8'))
     single=store.report(index['single']);comparison=store.report(index['comparison'])
     validations=[]
     for name,report in [('single',single),('comparison',comparison)]:
@@ -33,11 +33,11 @@ def main():
     all_ok=all(v['status']=='ok' and v['integrity']=='ok' and v['ledger_matches'] and v['months']==12 and v['balanced'] and v['year_closes']==1 for v in validations)
     # Demonstrate carry without generating any extra customer orders.
     rid=single['runs'][0]['id'];carrypath=store.folder(rid)/'carry/2028-01-31/summary.json'
-    if carrypath.exists():carry=json.loads(carrypath.read_text())
+    if carrypath.exists():carry=json.loads(carrypath.read_text(encoding='utf-8'))
     else:carry=store.carry(rid,'2028-01-31')
-    (ROOT/'output/validation/carry_summary.json').write_text(json.dumps(carry,ensure_ascii=False,indent=2))
+    (ROOT/'output/validation/carry_summary.json').write_text(json.dumps(carry,ensure_ascii=False,indent=2),encoding='utf-8')
     output=ROOT/'output/validation';shutil.copyfile('/tmp/annual_execution_final_isolated.log',output/'annual_execution.txt') if Path('/tmp/annual_execution_final_isolated.log').exists() else None
-    testlog=(output/'test_results.txt').read_text()
+    testlog=(output/'test_results.txt').read_text(encoding='utf-8')
     totals=[line for line in testlog.splitlines() if line.startswith('Ran ') or line=='OK' or line.startswith('FAILED')]
     stats=comparison['statistics'];deltas=comparison['differences']
     def stat(case,metric):return next(x for x in stats if x['case']==case and x['metric']==metric)

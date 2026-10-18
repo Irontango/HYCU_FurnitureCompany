@@ -45,7 +45,7 @@ def validate(config):
 def scenario(config,rep,case='baseline'):
     c=validate(config);require(case in CASES,'알 수 없는 비교 사례')
     require(type(rep) is int and rep>=0,'반복 번호는 0 이상 정수')
-    template=json.loads((Path(__file__).resolve().parents[1]/'data/multi_order.json').read_text())
+    template=json.loads((Path(__file__).resolve().parents[1]/'data/multi_order.json').read_text(encoding='utf-8'))
     opening=copy.deepcopy(template['events'][0]);opening.update(id='OPEN-ANNUAL',source='OPEN-ANNUAL',date=c['start']);opening['data']['document']='OPEN-ANNUAL'
     cfg=opening['data']['config'];cfg['cash']=c.get('initial_cash',10000000)
     if case=='capacity':cfg['capacity']['A']*=c['capacity_multiplier']

@@ -8,7 +8,7 @@ from abc_furniture.experiment import ExperimentStore,summarize
 from abc_furniture.run_service import csv_bytes
 
 def main():
- s=ExperimentStore(ROOT/'annual_runtime');idx=json.loads((s.root/'demo_index.json').read_text());output=[];started=time.monotonic()
+ s=ExperimentStore(ROOT/'annual_runtime');idx=json.loads((s.root/'demo_index.json').read_text(encoding='utf-8'));output=[];started=time.monotonic()
  for label,identity in idx.items():
   for r in s.runs(identity):
    db=connect(':memory:');begin=time.monotonic()
@@ -19,6 +19,6 @@ def main():
     print(label,r['rep'],r['case_name'],'PASS' if same else 'FAIL',flush=True)
    finally:db.close()
  folder=ROOT/'output/validation';folder.mkdir(exist_ok=True,parents=True)
- (folder/'v5_annual_replay.csv').write_bytes(csv_bytes(output));(folder/'v5_annual_replay.json').write_text(json.dumps(dict(total=len(output),passed=sum(r['equal'] for r in output),elapsed=time.monotonic()-started,runs=output),indent=2))
+ (folder/'v5_annual_replay.csv').write_bytes(csv_bytes(output));(folder/'v5_annual_replay.json').write_text(json.dumps(dict(total=len(output),passed=sum(r['equal'] for r in output),elapsed=time.monotonic()-started,runs=output),indent=2),encoding='utf-8')
  return 0 if all(r['equal'] for r in output) else 1
 if __name__=='__main__':sys.exit(main())

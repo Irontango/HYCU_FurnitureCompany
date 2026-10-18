@@ -10,10 +10,10 @@ class RunningAPI:
   self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name);self.passwords={};a=AuthStore(self.root/'auth.sqlite3')
   for name,roles in [('viewer',['viewer']),('sales',['sales']),('planner',['planner']),('manager',['approver']),('operator',['operator'])]:
    pwd=secrets.token_urlsafe(24);self.passwords[name]=pwd;a.create_user(name,pwd,roles)
-  store=ChangeStore(self.root/'business');self.rid=store.create(json.loads((ROOT/'data/change_scenario.json').read_text()),'2027-01-18')
+  store=ChangeStore(self.root/'business');self.rid=store.create(json.loads((ROOT/'data/change_scenario.json').read_text(encoding='utf-8')),'2027-01-18')
  def __enter__(self):
   sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close();self.url='http://127.0.0.1:'+str(port)
-  self.log=(self.root/'server.log').open('w')
+  self.log=(self.root/'server.log').open('w',encoding='utf-8')
   code="import sys,uvicorn;from abc_furniture.api_app import create_app;uvicorn.run(create_app(sys.argv[1]),host='127.0.0.1',port=int(sys.argv[2]),access_log=False,log_level='error',proxy_headers=False)"
   self.process=subprocess.Popen([sys.executable,'-c',code,str(self.root),str(port)],cwd=ROOT,stdout=self.log,stderr=subprocess.STDOUT)
   opener=urllib.request.build_opener(urllib.request.ProxyHandler({}));end=time.monotonic()+15

@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY,job TEXT,at REAL NOT NU
 
 def normalize(kind,config):
  try:
-  allowed=set(json.loads((Path(__file__).resolve().parents[1]/'data/annual_config.json').read_text()))
+  allowed=set(json.loads((Path(__file__).resolve().parents[1]/'data/annual_config.json').read_text(encoding='utf-8')))
   if set(config)!=allowed:raise ValueError()
   c=validate(config)
   if type(c['horizon_days']) is not int or not 3<=c['horizon_days']<=730:raise ValueError()
@@ -205,7 +205,7 @@ class Worker:
    with closing(sqlite3.connect(source.as_uri()+'?mode=ro',uri=True)) as src:src.backup(con)
    export_live(con,folder);summary=summarize(con,annual.input(rid))
    for label,rows in [('orders',summary['orders']),('monthly',summary['monthly']),('capacity',summary['capacity'])]:(folder/(label+'.csv')).write_bytes(csv_bytes(rows))
-   (folder/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2));(folder/'scenario.json').write_text(json.dumps(annual.input(rid),ensure_ascii=False))
+   (folder/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8');(folder/'scenario.json').write_text(json.dumps(annual.input(rid),ensure_ascii=False),encoding='utf-8')
    with closing(sqlite3.connect(folder/'checkpoint.sqlite3')) as target:con.backup(target)
    path=folder/'details.zip'
    with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:

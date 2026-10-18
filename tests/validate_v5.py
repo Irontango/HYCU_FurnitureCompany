@@ -10,9 +10,9 @@ from abc_furniture.run_service import csv_bytes
 def main():
  import generate_validation
  status=generate_validation.generate()
- folder=ROOT/'output/validation';(folder/'v5_legacy_validation.md').write_text((ROOT/'VALIDATION_REPORT.md').read_text())
- log=(folder/'test_results.txt').read_text();totals=[l for l in log.splitlines() if l.startswith('Ran ') or l=='OK' or l.startswith('FAILED')]
- s=ChangeStore(ROOT/'change_runtime');index=json.loads((s.root/'demo_index.json').read_text());checks=[];results=[]
+ folder=ROOT/'output/validation';(folder/'v5_legacy_validation.md').write_text((ROOT/'VALIDATION_REPORT.md').read_text(encoding='utf-8'),encoding='utf-8')
+ log=(folder/'test_results.txt').read_text(encoding='utf-8');totals=[l for l in log.splitlines() if l.startswith('Ran ') or l=='OK' or l.startswith('FAILED')]
+ s=ChangeStore(ROOT/'change_runtime');index=json.loads((s.root/'demo_index.json').read_text(encoding='utf-8'));checks=[];results=[]
  for name,rid in index.items():
   v=s.view(rid);db=s._load(s.database(rid));e=ChangeEngine(db);e.day=v['clock'];e.validate()
   integrity=db.execute('PRAGMA integrity_check').fetchone()[0]
@@ -24,7 +24,7 @@ def main():
   results.append(dict(case=name,clock=v['clock'],profit=v['finance']['profit'],cash=v['finance']['balances']['CASH'],raw=v['finance']['balances']['RM'],requests=';'.join(r['status'] for r in v['requests']),orders=';'.join(o['order']+':'+o['status'] for o in v['orders'])))
   db.close()
  (folder/'v5_control_integrity.csv').write_bytes(csv_bytes(checks));(folder/'v5_control_results.csv').write_bytes(csv_bytes(results))
- replay=json.loads((folder/'v5_annual_replay.json').read_text());allok=status==0 and replay['passed']==31 and all(x['integrity']=='ok' and x['balanced'] for x in checks)
+ replay=json.loads((folder/'v5_annual_replay.json').read_text(encoding='utf-8'));allok=status==0 and replay['passed']==31 and all(x['integrity']=='ok' and x['balanced'] for x in checks)
  expected=[('A_increase',550000,10570000,0),('B_decrease',270000,10170000,120000),('C_cancel',130000,9910000,240000),('D_due',410000,10430000,0)]
  # B4 total cost320k, sales600k; D B6 cost480k,sales900k; Feb idle10k.
  comparisons=[]
@@ -93,5 +93,5 @@ v5 운영은 live모드, 주문 전체가 미착수일 때만 가능하다. 요�
 
 전역 업무해시는 보수적으로 다른 주문/공급 변경도 재분석하게 할 수 있다. 복수 승인 일괄적용과 시각단위 과거조회는 후속이다. 운영 복사본 생성일 이전은 원본 실행에서 조회한다. 기존 v4 연간/통계는 변경 명령이 없는 원형을 그대로 보존하며, 변경 요청을 확률적으로 생성하는 실험은 추가하지 않았다. 리비전 보관공간과 단일 로컬 동기 실행 성능에 한계가 있다.
 '''
- (ROOT/'VALIDATION_REPORT.md').write_text(text);print('V5', 'PASS' if allok else 'FAIL',totals,'annual',replay['passed'], 'cases',len(checks));return 0 if allok else 1
+ (ROOT/'VALIDATION_REPORT.md').write_text(text,encoding='utf-8');print('V5', 'PASS' if allok else 'FAIL',totals,'annual',replay['passed'], 'cases',len(checks));return 0 if allok else 1
 if __name__=='__main__':sys.exit(main())

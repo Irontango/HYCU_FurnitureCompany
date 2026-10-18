@@ -36,7 +36,7 @@ class ChangeStore:
         with self.catalog() as db:r=db.execute('SELECT * FROM controlled_runs WHERE id=?',(rid,)).fetchone()
         require(r is not None,'운영 실행을 찾을 수 없습니다');return dict(r)
     def scenario(self,rid):
-        i=self.info(rid);s=json.loads((self.root/rid/'scenario.json').read_text());require(fingerprint(s)==i['scenario_hash'],'불변 시나리오 변경 감지');return s
+        i=self.info(rid);s=json.loads((self.root/rid/'scenario.json').read_text(encoding='utf-8'));require(fingerprint(s)==i['scenario_hash'],'불변 시나리오 변경 감지');return s
     def database(self,rid,asof=None):
         info=self.info(rid)
         with self.catalog() as db:
@@ -78,7 +78,7 @@ class ChangeStore:
         require(db.execute('SELECT MAX(date) FROM events').fetchone()[0]<=clock,'완료 시계 이후 거래가 있는 임시/실패 DB는 운영 원본으로 사용할 수 없습니다')
         checker=ChangeEngine(db);checker.day=clock;checker.validate()
         rid=uuid.uuid4().hex
-        (self.root/rid).mkdir();(self.root/rid/'scenario.json').write_text(json.dumps(s,ensure_ascii=False,indent=2))
+        (self.root/rid).mkdir();(self.root/rid/'scenario.json').write_text(json.dumps(s,ensure_ascii=False,indent=2),encoding='utf-8')
         with self.catalog() as cat:
             cat.execute('BEGIN IMMEDIATE');cat.execute('INSERT INTO controlled_runs VALUES(?,?,?,?,?,?)',(rid,name,fingerprint(s),clock,0,origin));self._publish(cat,rid,db,clock,0);cat.commit()
         return rid
@@ -185,7 +185,7 @@ class ChangeStore:
                 supplies=sorted({x['source'] for part in ('before','after') for x in (a[part]['reservations'] if a else []) if x['wo'] in wos})
                 connections.append(dict(request=r['id'],order=r['order_id'],status=r['status'],effective=r['effective'],applied_event=r['applied_event'],plan_version=r['plan_version'],work_orders=';'.join(wos),supplies=';'.join(supplies)))
             (folder/'change_links.csv').write_bytes(csv_bytes(connections))
-            (folder/'change_state.json').write_text(json.dumps(view(db,self.info(rid)['clock']),ensure_ascii=False,indent=2))
+            (folder/'change_state.json').write_text(json.dumps(view(db,self.info(rid)['clock']),ensure_ascii=False,indent=2),encoding='utf-8')
         finally:db.close()
         return folder
     def bundle(self,rid):

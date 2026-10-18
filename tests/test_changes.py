@@ -8,7 +8,7 @@ from abc_furniture.accounting import BusinessError,balances
 from abc_furniture.live_simulation import event
 ROOT=Path(__file__).resolve().parents[1]
 
-def fixture():return json.loads((ROOT/'data/change_scenario.json').read_text())
+def fixture():return json.loads((ROOT/'data/change_scenario.json').read_text(encoding='utf-8'))
 
 class ChangeTests(unittest.TestCase):
  def setUp(self):
@@ -126,7 +126,7 @@ class ChangeTests(unittest.TestCase):
  def test_cli_export_and_service_identical(self):
   # CLI and screen use this exact service; saved view JSON is an independent round-trip.
   result=subprocess.check_output([sys.executable,'run_changes.py','view','--root',self.temp.name,'--id',self.rid],cwd=ROOT,text=True)
-  self.assertEqual(self.s.view(self.rid),json.loads(result));folder=self.s.export(self.rid);self.assertEqual(self.s.view(self.rid),json.loads((folder/'change_state.json').read_text()));self.assertEqual(b'\xef\xbb\xbf',(folder/'change_audit.csv').read_bytes()[:3])
+  self.assertEqual(self.s.view(self.rid),json.loads(result));folder=self.s.export(self.rid);self.assertEqual(self.s.view(self.rid),json.loads((folder/'change_state.json').read_text(encoding='utf-8')));self.assertEqual(b'\xef\xbb\xbf',(folder/'change_audit.csv').read_bytes()[:3])
  def test_fork_isolation_and_immutable_scenario(self):
   old=self.s.database(self.rid).read_bytes();s=copy.deepcopy(self.sc);r=self.s.fork(s,self.s.database(self.rid));q=self.s.request(r,'R1','cancel',{},'복사본','sales');self.s.transition(r,q,'submit','sales');self.s.analyze(r,q);self.s.transition(r,q,'approve','manager');self.s.advance(r,'2027-01-19')
   self.assertEqual(old,self.s.database(self.rid).read_bytes());self.assertEqual(self.sc,self.s.scenario(r))
