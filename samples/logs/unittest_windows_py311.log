@@ -1,0 +1,189 @@
+# python -m unittest discover -s tests -v
+# 환경: Windows 11 (한국어), Python 3.11, requirements.txt 고정 버전
+# 로컬 경로는 <venv>, <tmp>, <project>로 가렸습니다.
+
+<venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_actual_planning_impossible (test_annual.AnnualTests.test_actual_planning_impossible) ... ok
+test_annual_end_unfinished_wip_rm_ar_ap_carry_and_yearclose (test_annual.AnnualTests.test_annual_end_unfinished_wip_rm_ar_ap_carry_and_yearclose) ... ok
+test_carry_service_forks_without_opening_repost (test_annual.AnnualTests.test_carry_service_forks_without_opening_repost) ... ok
+test_checkpoint_catalog_interruption_recovers_prior_pointer (test_annual.AnnualTests.test_checkpoint_catalog_interruption_recovers_prior_pointer) ... ok
+test_cli_service_and_saved_metrics_same (test_annual.AnnualTests.test_cli_service_and_saved_metrics_same) ... ok
+test_common_demand_and_latent_shocks_all_cases (test_annual.AnnualTests.test_common_demand_and_latent_shocks_all_cases) ... ok
+test_different_seed_and_separate_stream (test_annual.AnnualTests.test_different_seed_and_separate_stream) ... ok
+test_exact_multiple_po_ids_and_received_not_targeted (test_annual.AnnualTests.test_exact_multiple_po_ids_and_received_not_targeted) ... ok
+test_experiment_isolation_resume_and_no_duplicate_aggregation (test_annual.AnnualTests.test_experiment_isolation_resume_and_no_duplicate_aggregation) ... ok
+test_failures_preserved_and_not_zero_observations (test_annual.AnnualTests.test_failures_preserved_and_not_zero_observations) ... ok
+test_future_orders_and_delay_notices_not_visible (test_annual.AnnualTests.test_future_orders_and_delay_notices_not_visible) ... ok
+test_hand_statistics_quantiles_failures_and_paired_differences (test_annual.AnnualTests.test_hand_statistics_quantiles_failures_and_paired_differences) ... ok
+test_identical_seed_full_log_and_checkpoint_reproduction (test_annual.AnnualTests.test_identical_seed_full_log_and_checkpoint_reproduction) ... ok
+test_independent_deterministic_annual_values (test_annual.AnnualTests.test_independent_deterministic_annual_values) ... ok
+test_planning_and_runtime_error_classification_and_checkpoint (test_annual.AnnualTests.test_planning_and_runtime_error_classification_and_checkpoint) ... ok
+test_probability_zero_one_and_zero_delay (test_annual.AnnualTests.test_probability_zero_one_and_zero_delay) ... ok
+test_trace_reads_success_checkpoint_not_initial_empty_database (test_annual.AnnualTests.test_trace_reads_success_checkpoint_not_initial_empty_database) ... ok
+test_two_progress_requests_serialize_without_duplicates (test_annual.AnnualTests.test_two_progress_requests_serialize_without_duplicates) ... ok
+test_validation_and_100_reps_config (test_annual.AnnualTests.test_validation_and_100_reps_config) ... ok
+test_comparison_and_errors_render (test_annual_ui.AnnualUITests.test_comparison_and_errors_render) ... 2026-12-13 23:07:41.838 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_create_progress_refresh_and_service_metrics (test_annual_ui.AnnualUITests.test_create_progress_refresh_and_service_metrics) ... 2026-12-13 23:07:42.888 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_authorized_withdraw_reject_and_stale_analysis_code (test_api.ApiTests.test_authorized_withdraw_reject_and_stale_analysis_code) ... ok
+test_denials_are_audited_and_no_secrets_in_logs_or_export (test_api.ApiTests.test_denials_are_audited_and_no_secrets_in_logs_or_export) ... ok
+test_duplicate_creation_after_lost_response (test_api.ApiTests.test_duplicate_creation_after_lost_response) ... ok
+test_failed_api_application_rolls_back_receipt_domain_and_plan (test_api.ApiTests.test_failed_api_application_rolls_back_receipt_domain_and_plan) ... ok
+test_http_workflow_audit_service_csv_and_historical (test_api.ApiTests.test_http_workflow_audit_service_csv_and_historical) ... ok
+test_idempotency_scope_user_operation_and_run (test_api.ApiTests.test_idempotency_scope_user_operation_and_run) ... ok
+test_isolation_and_legacy_identity_not_claimable (test_api.ApiTests.test_isolation_and_legacy_identity_not_claimable) ... ok
+test_login_generic_errors_and_rate_boundaries (test_api.ApiTests.test_login_generic_errors_and_rate_boundaries) ... ok
+test_missing_auth_and_openapi_contract (test_api.ApiTests.test_missing_auth_and_openapi_contract) ... ok
+test_missing_key_invalid_dates_quantities_and_extra_fields (test_api.ApiTests.test_missing_key_invalid_dates_quantities_and_extra_fields) ... ok
+test_owned_submit_withdraw_and_no_actor_spoof (test_api.ApiTests.test_owned_submit_withdraw_and_no_actor_spoof) ... ok
+test_password_hash_salts_and_no_plaintext (test_api.ApiTests.test_password_hash_salts_and_no_plaintext) ... ok
+test_peer_rate_limit_independent_of_username (test_api.ApiTests.test_peer_rate_limit_independent_of_username) ... ok
+test_role_matrix_every_mutation_and_read (test_api.ApiTests.test_role_matrix_every_mutation_and_read) ... ok
+test_self_approval_with_multiple_roles (test_api.ApiTests.test_self_approval_with_multiple_roles) ... ok
+test_session_expiry_logout_restart_and_hashed_tokens (test_api.ApiTests.test_session_expiry_logout_restart_and_hashed_tokens) ... ok
+test_simultaneous_approvals_distinct_keys_once (test_api.ApiTests.test_simultaneous_approvals_distinct_keys_once) ... ok
+test_simultaneous_approvals_same_key (test_api.ApiTests.test_simultaneous_approvals_same_key) ... ok
+test_simultaneous_progress_distinct_keys_once (test_api.ApiTests.test_simultaneous_progress_distinct_keys_once) ... ok
+test_stale_expected_revision_and_read_consistency (test_api.ApiTests.test_stale_expected_revision_and_read_consistency) ... ok
+test_cancel_export_and_blocked_error_message (test_change_ui.ChangeUITests.test_cancel_export_and_blocked_error_message) ... 2026-12-13 23:08:05.683 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_create_request_analyze_approve_apply_and_past_view (test_change_ui.ChangeUITests.test_create_request_analyze_approve_apply_and_past_view) ... 2026-12-13 23:08:06.378 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_existing_order_detail_forks_without_changing_original (test_change_ui.ChangeUITests.test_existing_order_detail_forks_without_changing_original) ... 2026-12-13 23:08:07.492 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_asof_uses_prefix_snapshot_no_future_approval_or_actual (test_changes.ChangeTests.test_asof_uses_prefix_snapshot_no_future_approval_or_actual) ... ok
+test_cli_export_and_service_identical (test_changes.ChangeTests.test_cli_export_and_service_identical) ... ok
+test_concurrent_submit_keeps_one_active_request (test_changes.ChangeTests.test_concurrent_submit_keeps_one_active_request) ... ok
+test_conflicting_requests_and_version_conflict (test_changes.ChangeTests.test_conflicting_requests_and_version_conflict) ... ok
+test_direct_engine_transaction_rollback_after_partial_mutation (test_changes.ChangeTests.test_direct_engine_transaction_rollback_after_partial_mutation) ... ok
+test_due_history_and_original_promised_date (test_changes.ChangeTests.test_due_history_and_original_promised_date) ... ok
+test_failed_application_rolls_back_all_order_plan_and_workflow_changes (test_changes.ChangeTests.test_failed_application_rolls_back_all_order_plan_and_workflow_changes) ... ok
+test_fork_isolation_and_immutable_scenario (test_changes.ChangeTests.test_fork_isolation_and_immutable_scenario) ... ok
+test_fork_rejects_partial_failed_attempt_database (test_changes.ChangeTests.test_fork_rejects_partial_failed_attempt_database) ... ok
+test_historical_plan_report_keeps_version_promised_due (test_changes.ChangeTests.test_historical_plan_report_keeps_version_promised_due) ... <project>\tests\test_changes.py:154: ResourceWarning: unclosed file <_io.TextIOWrapper name='<tmp>\\tmpifrd_ch3\\7b0eeaf8352d43a68892878ed44932cc\\reports\\order_plan_history.csv' mode='r' encoding='utf-8-sig'>
+  data=list(csv.DictReader((folder/'order_plan_history.csv').open(encoding='utf-8-sig')))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_increase_complete_independent_costs_financials (test_changes.ChangeTests.test_increase_complete_independent_costs_financials) ... ok
+test_independent_cancel_preserves_originals_and_monthly_finance (test_changes.ChangeTests.test_independent_cancel_preserves_originals_and_monthly_finance) ... ok
+test_independent_decrease_releases_only_excess_and_keeps_confirmed (test_changes.ChangeTests.test_independent_decrease_releases_only_excess_and_keeps_confirmed) ... ok
+test_independent_increase_schedule_material_and_other_order (test_changes.ChangeTests.test_independent_increase_schedule_material_and_other_order) ... ok
+test_no_approval_blocks_direct_command_and_invalid_transition (test_changes.ChangeTests.test_no_approval_blocks_direct_command_and_invalid_transition) ... ok
+test_received_stock_kept_after_cancel_and_reassigned_to_new_order (test_changes.ChangeTests.test_received_stock_kept_after_cancel_and_reassigned_to_new_order) ... ok
+test_reject_invalid_patch_self_approval_closed_and_past_due (test_changes.ChangeTests.test_reject_invalid_patch_self_approval_closed_and_past_due) ... ok
+test_request_analysis_reject_withdraw_do_not_change_business (test_changes.ChangeTests.test_request_analysis_reject_withdraw_do_not_change_business) ... ok
+test_restart_pending_approval_and_application (test_changes.ChangeTests.test_restart_pending_approval_and_application) ... ok
+test_stale_analysis_at_approval_and_after_new_order_on_effective_day (test_changes.ChangeTests.test_stale_analysis_at_approval_and_after_new_order_on_effective_day) ... ok
+test_started_order_and_one_started_line_blocks_entire_order (test_changes.ChangeTests.test_started_order_and_one_started_line_blocks_entire_order) ... ok
+test_successful_apply_alone_leaves_actual_inventory_and_journal_intact (test_changes.ChangeTests.test_successful_apply_alone_leaves_actual_inventory_and_journal_intact) ... ok
+test_supply_notice_on_effective_day_invalidates_approval (test_changes.ChangeTests.test_supply_notice_on_effective_day_invalidates_approval) ... ok
+test_token_idempotency_no_duplicate_revisions_and_events (test_changes.ChangeTests.test_token_idempotency_no_duplicate_revisions_and_events) ... ok
+test_ambiguous_delay_target_is_rejected_not_silently_first (test_dashboard_service.DashboardServiceTests.test_ambiguous_delay_target_is_rejected_not_silently_first) ... ok
+test_clock_moves_on_empty_days_and_next_event_is_correct (test_dashboard_service.DashboardServiceTests.test_clock_moves_on_empty_days_and_next_event_is_correct) ... ok
+test_comparison_period_and_common_cutoff_guards (test_dashboard_service.DashboardServiceTests.test_comparison_period_and_common_cutoff_guards) ... ok
+test_concurrent_duplicate_day_requests_do_not_skip_a_day (test_dashboard_service.DashboardServiceTests.test_concurrent_duplicate_day_requests_do_not_skip_a_day) ... ok
+test_create_and_progress_request_idempotency_and_stale_revision (test_dashboard_service.DashboardServiceTests.test_create_and_progress_request_idempotency_and_stale_revision) ... ok
+test_edit_copies_all_supported_inputs_and_rejects_inconsistent_supplier_leads (test_dashboard_service.DashboardServiceTests.test_edit_copies_all_supported_inputs_and_rejects_inconsistent_supplier_leads) ... ok
+test_editor_can_copy_v1_to_automatic_mode_without_mutating_fixed_original (test_dashboard_service.DashboardServiceTests.test_editor_can_copy_v1_to_automatic_mode_without_mutating_fixed_original) ... ok
+test_export_contains_db_scenario_csv_and_trace_links (test_dashboard_service.DashboardServiceTests.test_export_contains_db_scenario_csv_and_trace_links) ... ok
+test_historical_view_has_no_future_actual_or_mutable_status (test_dashboard_service.DashboardServiceTests.test_historical_view_has_no_future_actual_or_mutable_status) ... ok
+test_invalid_input_and_failed_preflight_preserve_existing_runs (test_dashboard_service.DashboardServiceTests.test_invalid_input_and_failed_preflight_preserve_existing_runs) ... ok
+test_run_isolation_and_copy_immutability (test_dashboard_service.DashboardServiceTests.test_run_isolation_and_copy_immutability) ... ok
+test_runtime_failure_leaves_entire_previous_revision_and_other_run_untouched (test_dashboard_service.DashboardServiceTests.test_runtime_failure_leaves_entire_previous_revision_and_other_run_untouched) ... ok
+test_service_matches_cli_business_tables_for_both_modes (test_dashboard_service.DashboardServiceTests.test_service_matches_cli_business_tables_for_both_modes) ... ok
+test_three_comparison_cases_and_no_invented_roi (test_dashboard_service.DashboardServiceTests.test_three_comparison_cases_and_no_invented_roi) ... ok
+test_view_financials_match_ledger_and_existing_csv (test_dashboard_service.DashboardServiceTests.test_view_financials_match_ledger_and_existing_csv) ... ok
+test_all_nine_pages_render_without_exceptions (test_dashboard_ui.DashboardUITests.test_all_nine_pages_render_without_exceptions) ... 2026-12-13 23:08:25.141 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_create_progress_refresh_resume_and_reopen (test_dashboard_ui.DashboardUITests.test_create_progress_refresh_resume_and_reopen) ... 2026-12-13 23:08:26.671 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 23:08:28.298 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_editor_saves_new_run_and_original_is_unchanged (test_dashboard_ui.DashboardUITests.test_editor_saves_new_run_and_original_is_unchanged) ... 2026-12-13 23:08:29.342 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_historical_date_changes_metrics_without_advancing_run (test_dashboard_ui.DashboardUITests.test_historical_date_changes_metrics_without_advancing_run) ... 2026-12-13 23:08:30.676 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_order_to_journal_and_back_navigation (test_dashboard_ui.DashboardUITests.test_order_to_journal_and_back_navigation) ... 2026-12-13 23:08:31.887 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_three_case_comparison_renders_metrics_and_download (test_dashboard_ui.DashboardUITests.test_three_case_comparison_renders_metrics_and_download) ... 2026-12-13 23:08:35.459 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_json_and_cancel_do_not_touch_business (test_job_portal.JobPortalTests.test_invalid_json_and_cancel_do_not_touch_business) ... 2026-12-13 23:08:38.544 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_operator_create_pause_resume_report_and_viewer_boundary (test_job_portal.JobPortalTests.test_operator_create_pause_resume_report_and_viewer_boundary) ... 2026-12-13 23:08:42.012 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_actual_worker_process_kill_and_recovery (test_jobs.JobTests.test_actual_worker_process_kill_and_recovery) ... ok
+test_business_outcomes_separate_from_technical_errors (test_jobs.JobTests.test_business_outcomes_separate_from_technical_errors) ... ok
+test_cancel_preserves_completed_runs_and_ledger (test_jobs.JobTests.test_cancel_preserves_completed_runs_and_ledger) ... ok
+test_completed_not_repeated_after_restart (test_jobs.JobTests.test_completed_not_repeated_after_restart) ... ok
+test_creation_retry_conflict_and_control_cas (test_jobs.JobTests.test_creation_retry_conflict_and_control_cas) ... ok
+test_death_after_business_commit_before_job_update_recovers (test_jobs.JobTests.test_death_after_business_commit_before_job_update_recovers) ... ok
+test_death_before_pointer_commit_discards_unpublished_day (test_jobs.JobTests.test_death_before_pointer_commit_discards_unpublished_day) ... ok
+test_engine_exception_keeps_last_day_and_failed_job (test_jobs.JobTests.test_engine_exception_keeps_last_day_and_failed_job) ... ok
+test_exclusive_worker_not_stolen_with_stale_heartbeat (test_jobs.JobTests.test_exclusive_worker_not_stolen_with_stale_heartbeat) ... ok
+test_immutable_input_tamper_and_engine_version_block (test_jobs.JobTests.test_immutable_input_tamper_and_engine_version_block) ... ok
+test_initialize_crash_token_does_not_duplicate_experiment (test_jobs.JobTests.test_initialize_crash_token_does_not_duplicate_experiment) ... ok
+test_invalid_config_does_not_create_job (test_jobs.JobTests.test_invalid_config_does_not_create_job) ... ok
+test_logout_and_api_restart_do_not_cancel_jobs (test_jobs.JobTests.test_logout_and_api_restart_do_not_cancel_jobs) ... ok
+test_partial_snapshot_trace_prefix_and_readonly (test_jobs.JobTests.test_partial_snapshot_trace_prefix_and_readonly) ... ok
+test_partial_statistics_paired_sample_and_count_partition (test_jobs.JobTests.test_partial_statistics_paired_sample_and_count_partition) ... ok
+test_pause_resume_matches_direct_and_month_balance (test_jobs.JobTests.test_pause_resume_matches_direct_and_month_balance) ... ok
+test_planning_impossible_is_business_outcome_and_pair_not_zero (test_jobs.JobTests.test_planning_impossible_is_business_outcome_and_pair_not_zero) ... ok
+test_register_waits_without_worker_and_input_immutable (test_jobs.JobTests.test_register_waits_without_worker_and_input_immutable) ... ok
+test_report_async_no_engine_reexecution_and_secret_free_exports (test_jobs.JobTests.test_report_async_no_engine_reexecution_and_secret_free_exports) ... ok
+test_roles_authentication_actor_spoof_and_other_operator_policy (test_jobs.JobTests.test_roles_authentication_actor_spoof_and_other_operator_policy) ... ok
+test_expired_session_relogin_and_invalid_json (test_portal.PortalTests.test_expired_session_relogin_and_invalid_json) ... 2026-12-13 23:10:08.867 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_http_only_import_boundary (test_portal.PortalTests.test_http_only_import_boundary) ... ok
+test_login_request_analyze_approve_progress_and_view_roles (test_portal.PortalTests.test_login_request_analyze_approve_progress_and_view_roles) ... 2026-12-13 23:10:14.940 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_network_lost_response_retry_does_not_duplicate (test_portal.PortalTests.test_network_lost_response_retry_does_not_duplicate) ... 2026-12-13 23:10:20.940 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_A01_bom_purchase_and_supply_trace (test_simulator.SimulationTests.test_A01_bom_purchase_and_supply_trace) ... ok
+test_A02_schedule_capacity_due_date (test_simulator.SimulationTests.test_A02_schedule_capacity_due_date) ... ok
+test_A03_A04_A05_all_event_snapshots (test_simulator.SimulationTests.test_A03_A04_A05_all_event_snapshots) ... ok
+test_A06_all_events_and_months_reconcile (test_simulator.SimulationTests.test_A06_all_events_and_months_reconcile) ... ok
+test_A07_replay_and_changed_payload (test_simulator.SimulationTests.test_A07_replay_and_changed_payload) ... ok
+test_A08_actual_capacity_not_just_plan_capacity (test_simulator.SimulationTests.test_A08_actual_capacity_not_just_plan_capacity) ... ok
+test_A08_cash_shortage_rolls_back_posted_journal (test_simulator.SimulationTests.test_A08_cash_shortage_rolls_back_posted_journal) ... ok
+test_A08_closed_period_and_duplicate_month_close (test_simulator.SimulationTests.test_A08_closed_period_and_duplicate_month_close) ... ok
+test_A08_operation_order_same_day_and_missing_completion (test_simulator.SimulationTests.test_A08_operation_order_same_day_and_missing_completion) ... ok
+test_A08_plan_capacity_and_partial_shipment (test_simulator.SimulationTests.test_A08_plan_capacity_and_partial_shipment) ... ok
+test_A08_shortage_rolls_back_earlier_item_movements (test_simulator.SimulationTests.test_A08_shortage_rolls_back_earlier_item_movements) ... ok
+test_A09_static_duplicate_purchase_and_late_supply (test_simulator.SimulationTests.test_A09_static_duplicate_purchase_and_late_supply) ... ok
+test_A10_resume_month_carry_forward_and_scenario_guard (test_simulator.SimulationTests.test_A10_resume_month_carry_forward_and_scenario_guard) ... ok
+test_A11_year_close_profit_and_next_year (test_simulator.SimulationTests.test_A11_year_close_profit_and_next_year) ... ok
+test_A12_nonzero_overhead_adjustment_to_cogs (test_simulator.SimulationTests.test_A12_nonzero_overhead_adjustment_to_cogs) ... ok
+test_A12_nonzero_overhead_adjustment_to_finished_goods (test_simulator.SimulationTests.test_A12_nonzero_overhead_adjustment_to_finished_goods) ... ok
+test_A12_nonzero_overhead_adjustment_to_wip (test_simulator.SimulationTests.test_A12_nonzero_overhead_adjustment_to_wip) ... ok
+test_calendar_integer_allocation_and_unbalanced_journal (test_simulator.SimulationTests.test_calendar_integer_allocation_and_unbalanced_journal) ... ok
+test_cli_new_reset_resume_and_partial_run (test_simulator.SimulationTests.test_cli_new_reset_resume_and_partial_run) ... ok
+test_engine_is_not_bound_to_reference_order_quantities (test_simulator.SimulationTests.test_engine_is_not_bound_to_reference_order_quantities) ... ok
+test_failed_inspection_holds_work_order (test_simulator.SimulationTests.test_failed_inspection_holds_work_order) ... ok
+test_low_utilization_depreciation_allocation (test_simulator.SimulationTests.test_low_utilization_depreciation_allocation) ... ok
+test_multiday_partial_operation (test_simulator.SimulationTests.test_multiday_partial_operation) ... ok
+test_reporting_bom_encoding_historical_balances_plan_vs_actual (test_simulator.SimulationTests.test_reporting_bom_encoding_historical_balances_plan_vs_actual) ... ok
+test_reversal_in_open_month_of_closed_month_expense (test_simulator.SimulationTests.test_reversal_in_open_month_of_closed_month_expense) ... ok
+test_reversal_keeps_original_and_reconciles_settlement (test_simulator.SimulationTests.test_reversal_keeps_original_and_reconciles_settlement) ... ok
+test_delay_direct_capacity_propagation_and_unchanged_order (test_v2.V2Tests.test_delay_direct_capacity_propagation_and_unchanged_order) ... ok
+test_deterministic_replan_and_no_duplicate_purchase (test_v2.V2Tests.test_deterministic_replan_and_no_duplicate_purchase) ... ok
+test_failed_execution_keeps_queue_pending_and_rolls_back (test_v2.V2Tests.test_failed_execution_keeps_queue_pending_and_rolls_back) ... ok
+test_failed_plan_rolls_back_and_horizon_terminates (test_v2.V2Tests.test_failed_plan_rolls_back_and_horizon_terminates) ... ok
+test_freeze_started_work_and_preserve_accounting_facts (test_v2.V2Tests.test_freeze_started_work_and_preserve_accounting_facts) ... ok
+test_multi_line_order_ships_once_after_both_products_complete (test_v2.V2Tests.test_multi_line_order_ships_once_after_both_products_complete) ... ok
+test_no_future_order_or_delay_knowledge (test_v2.V2Tests.test_no_future_order_or_delay_knowledge) ... ok
+test_no_negative_material_capacity_or_precedence (test_v2.V2Tests.test_no_negative_material_capacity_or_precedence) ... ok
+test_preview_and_plan_do_not_post_or_move_inventory (test_v2.V2Tests.test_preview_and_plan_do_not_post_or_move_inventory) ... ok
+test_reference_schedule_and_financials (test_v2.V2Tests.test_reference_schedule_and_financials) ... ok
+test_replan_does_not_edit_closed_month (test_v2.V2Tests.test_replan_does_not_edit_closed_month) ... ok
+test_reports_have_versioned_material_capacity_and_plan_aggregates (test_v2.V2Tests.test_reports_have_versioned_material_capacity_and_plan_aggregates) ... ok
+test_resume_after_failure_mid_day_matches_clean_run (test_v2.V2Tests.test_resume_after_failure_mid_day_matches_clean_run) ... ok
+test_resume_matches_uninterrupted_and_hash_guard (test_v2.V2Tests.test_resume_matches_uninterrupted_and_hash_guard) ... ok
+test_superseded_queue_cannot_execute_and_done_not_replayed (test_v2.V2Tests.test_superseded_queue_cannot_execute_and_done_not_replayed) ... ok
+test_supply_shared_without_overallocation_and_initial_mix (test_v2.V2Tests.test_supply_shared_without_overallocation_and_initial_mix) ... ok
+test_unreleased_purchase_proposal_can_be_revised_without_duplicate (test_v2.V2Tests.test_unreleased_purchase_proposal_can_be_revised_without_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 158 tests in 165.110s
+
+OK

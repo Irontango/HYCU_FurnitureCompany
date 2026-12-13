@@ -7,6 +7,7 @@
 - `abc_furniture/` — 업무 엔진(simulation·planner·accounting), 변경 통제(change_*), 연간/몬테카를로(annual_*, experiment), 작업 대기열(jobs, job_api), API(api_*), UI(*_ui, job_portal)
 - 루트 `run_*.py`, `prepare_*.py`, `init_api.py`, `import_job_examples.py` — CLI 진입점
 - `data/` — 시나리오·설정 JSON(UTF-8), `data/v6_test_sources.zip`(보존 테스트 원본)
+- `samples/` — 실제 실행으로 만든 샘플 출력·로그(손으로 고치지 않는다. 재생성 명령은 `samples/README.md`). `docs/presentation/` — 발표 자료와 화면 캡처
 - `tests/` — `test_*.py`는 unittest, `validate_v*.py`·`http_*smoke.py`·`replay_v4_matrix.py`·`generate_validation.py`는 검증 스크립트(직접 실행)
 
 ## 명령

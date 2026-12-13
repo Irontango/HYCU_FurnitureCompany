@@ -1,0 +1,12 @@
+﻿문서ID,유형,상위문서,현재상태,생성이벤트,데이터
+OPEN-2027,opening,,posted,OPEN,{}
+SO-001,order,,closed,SO,"{""customer"":""C01"",""due"":""2027-02-03"",""lines"":[{""id"":""SO-001/10"",""product"":""B"",""qty"":10},{""id"":""SO-001/20"",""product"":""P"",""qty"":5}],""order"":""SO-001""}"
+WO-B001,work_order,SO-001,completed,PLAN,"{""line"":""SO-001/10""}"
+WO-P001,work_order,SO-001,completed,PLAN,"{""line"":""SO-001/20""}"
+PO-S01,purchase,SO-001,closed,PO-S01,"{""items"":[""TB"",""TP""],""order"":""SO-001"",""po"":""PO-S01"",""supplier"":""S01""}"
+PO-S02,purchase,SO-001,closed,PO-S02,"{""items"":[""LG""],""order"":""SO-001"",""po"":""PO-S02"",""supplier"":""S02""}"
+PO-S03,purchase,SO-001,closed,PO-S03,"{""items"":[""FT"",""PK""],""order"":""SO-001"",""po"":""PO-S03"",""supplier"":""S03""}"
+GR-S01,receipt,PO-S01,posted,GR-S01,{}
+GR-S02,receipt,PO-S02,posted,GR-S02,{}
+GR-S03,receipt,PO-S03,posted,GR-S03,{}
+SH-001,shipment,SO-001,posted,SHIP,{}
