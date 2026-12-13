@@ -3,7 +3,7 @@
 가상의 가구 회사가 **주문 → 생산계획 → 자재 구매 → 생산 → 출하 → 수금·지급 → 월 마감**까지 하루 단위로 돌아가는 모습을 컴퓨터로 재현하는 학습용 프로그램입니다. 모든 거래는 SQLite에 정수 원 단위 복식부기로 기록되고, 1년 자동 운영과 몬테카를로("만약에") 실험, 주문 변경 승인, 로그인·권한이 있는 API와 별도 worker까지 단계적으로 확장했습니다.
 
 - 언어·도구: Python 3.11+, SQLite, FastAPI(API), Streamlit(화면)
-- 발표 자료: [`docs/presentation/ABC_Furniture_v7_presentation.pptx`](docs/presentation/ABC_Furniture_v7_presentation.pptx)
+- 발표 자료: [`docs/presentation/ABC_Furniture_v7_presentation_v1.pptx`](docs/presentation/ABC_Furniture_v7_presentation_v1.pptx)
 - 샘플 입력·출력·로그: [`samples/`](samples) (설명은 [`samples/README.md`](samples/README.md))
 
 ## 목차
